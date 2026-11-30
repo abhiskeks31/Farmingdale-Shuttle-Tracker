@@ -569,6 +569,37 @@ button {
     border: none;
 }
 
+/* ---- Search Routes Result Formatting ---- */
+
+/* Stack route information vertically instead of
+   squeezing everything onto one line. */
+#search-results .result {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    row-gap: 8px;
+    white-space: normal;
+}
+
+/* Destination name */
+#search-results .result .type {
+    grid-column: 1;
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+/* Departure and arrival times */
+#search-results .result .time {
+    grid-column: 1;
+    text-align: left;
+    white-space: normal;
+}
+
+/* Position the More Info button at the bottom-right */
+#search-results .result .panel-link {
+    grid-column: 1;
+    justify-self: end;
+}
 
 /* phones */
 
