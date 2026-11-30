@@ -27,15 +27,35 @@ public class SimulationState {
     // Speed of the simulated shuttle in kilometers per hour
     private final double speedKmh;
 
-    // Initializes a simulation for a specific shuttle and trip
+    // 1 = normal speed, 5 = accelerated demo speed.
+    private final int speedMultiplier;
+
     public SimulationState(
             Long shuttleId,
             Long tripId,
             List<List<Double>> waypoints,
             double speedKmh) {
 
+        // Existing calls continue using normal speed.
+        this(shuttleId, tripId, waypoints, speedKmh, 1);
+    }
+
+    public SimulationState(
+            Long shuttleId,
+            Long tripId,
+            List<List<Double>> waypoints,
+            double speedKmh,
+            int speedMultiplier) {
+
+        if (speedMultiplier != 1 && speedMultiplier != 5) {
+            throw new IllegalArgumentException(
+                    "Speed multiplier must be 1 or 5"
+            );
+        }
+
         this.shuttleId = shuttleId;
         this.tripId = tripId;
+
         this.waypoints = waypoints.stream()
                 .map(List::copyOf)
                 .toList();
@@ -43,6 +63,7 @@ public class SimulationState {
         this.currentWaypointIndex = 0;
         this.distanceAlongSegmentMeters = 0.0;
         this.speedKmh = speedKmh;
+        this.speedMultiplier = speedMultiplier;
         this.running = true;
     }
 
@@ -99,5 +120,9 @@ public class SimulationState {
     // Returns the simulated shuttle speed in km/h
     public double getSpeedKmh() {
         return speedKmh;
+    }
+
+    public int getSpeedMultiplier() {
+        return speedMultiplier;
     }
 }

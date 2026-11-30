@@ -58,6 +58,22 @@ public class GPSSimulationService {
             Long shuttleId,
             Long tripId) {
 
+        return startSimulation(shuttleId, tripId, 1);
+    }
+
+    // Supports normal or accelerated demo simulations.
+    public synchronized SimulationState startSimulation(
+            Long shuttleId,
+            Long tripId,
+            int speedMultiplier) {
+
+        if (speedMultiplier != 1 && speedMultiplier != 5) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Speed multiplier must be 1 or 5"
+            );
+        }
+
         // Verify the shuttle exists
         if (!shuttleRepository.existsById(shuttleId)) {
             throw new ResponseStatusException(
@@ -147,7 +163,8 @@ public class GPSSimulationService {
                 shuttleId,
                 tripId,
                 waypoints,
-                DEFAULT_SPEED_KMH
+                DEFAULT_SPEED_KMH,
+                speedMultiplier
         );
 
         simulations.put(shuttleId, state);
@@ -230,9 +247,12 @@ public class GPSSimulationService {
     // Moves a shuttle forward along its road waypoints
     private void advanceSimulation(SimulationState state) {
 
+        // Advance farther along the same route in demo mode.
         double remainingMeters =
                 state.getSpeedKmh() * 1000.0
-                        / 3600.0 * UPDATE_SECONDS;
+                        / 3600.0
+                        * UPDATE_SECONDS
+                        * state.getSpeedMultiplier();
 
         List<List<Double>> waypoints = state.getWaypoints();
 
