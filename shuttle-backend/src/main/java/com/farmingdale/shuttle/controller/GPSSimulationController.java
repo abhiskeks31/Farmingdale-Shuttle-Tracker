@@ -22,10 +22,15 @@ public class GPSSimulationController {
     @PostMapping("/{shuttleId}/start")
     public ResponseEntity<SimulationState> startSimulation(
             @PathVariable Long shuttleId,
-            @RequestParam Long tripId) {
+            @RequestParam Long tripId,
+            @RequestParam(defaultValue = "1") int speedMultiplier) {
 
         SimulationState state =
-                simulationService.startSimulation(shuttleId, tripId);
+                simulationService.startSimulation(
+                        shuttleId,
+                        tripId,
+                        speedMultiplier
+                );
 
         return ResponseEntity.ok(state);
     }

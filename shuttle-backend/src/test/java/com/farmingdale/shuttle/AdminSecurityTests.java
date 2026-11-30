@@ -170,7 +170,7 @@ class AdminSecurityTests {
         mvc.perform(post("/api/simulation/shuttle/1/start").session(session)
                         .param("tripId", "1").header(afterLogin.header(), afterLogin.value()))
                 .andExpect(status().isOk());
-        verify(simulations).startSimulation(1L, 1L);
+        verify(simulations).startSimulation(1L, 1L, 1);
 
         // Logout itself needs CSRF and must invalidate the session and cookie.
         mvc.perform(post("/api/auth/logout").session(session))

@@ -136,17 +136,30 @@ public class ETAService {
         double remainingMeters =
                 calculateRemainingDistance(state, destinationIndex);
 
+
+        // Retrieve the shuttle's normal simulation speed.
         double speedKmh = state.getSpeedKmh();
 
-        if (!Double.isFinite(speedKmh) || speedKmh <= 0) {
+        // Apply the selected simulation speed multiplier.
+        // Normal mode = 1x, Demo mode = 5x.
+        int speedMultiplier = state.getSpeedMultiplier();
+
+        double effectiveSpeedKmh = speedKmh * speedMultiplier;
+
+        // Validate the effective simulation speed.
+        if (!Double.isFinite(effectiveSpeedKmh)
+                || effectiveSpeedKmh <= 0) {
+
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
                     "Simulation speed must be positive"
             );
         }
 
-        double metersPerSecond = speedKmh / 3.6;
+        // Convert effective speed from km/h to meters per second.
+        double metersPerSecond = effectiveSpeedKmh / 3.6;
 
+        // Calculate ETA based on the accelerated simulation speed.
         long etaSeconds =
                 (long) Math.ceil(remainingMeters / metersPerSecond);
 

@@ -1157,9 +1157,19 @@ $('trip-form').addEventListener('submit', async e => {
     const msg = $('trip-msg');
     msg.textContent = 'Starting...';
     try {
+
+// Retrieve the selected simulation speed.
+        const speedMultiplier = $('trip-speed').value;
+
+// Start the trip at the selected speed.
         const response = await adminPost(
-            `/simulation/shuttle/${$('trip-shuttle').value}/start?tripId=${$('trip-trip').value}`);
-        msg.textContent = response.ok ? 'Trip started.' : whyFailed(response);
+            `/simulation/shuttle/${$('trip-shuttle').value}/start` +
+            `?tripId=${encodeURIComponent($('trip-trip').value)}` +
+            `&speedMultiplier=${encodeURIComponent(speedMultiplier)}`
+        );
+        msg.textContent = response.ok
+            ? `Trip started (${speedMultiplier}× speed).`
+            : whyFailed(response);
     } catch (err) {
         msg.textContent = 'Could not reach the backend.';
     }
