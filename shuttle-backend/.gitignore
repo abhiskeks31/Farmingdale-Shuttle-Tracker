@@ -25,3 +25,17 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Maven build outputs
+target/
+
+# Standalone demo generated files
+/shuttle-backend/dist/
+/shuttle-backend/packaging-input/
+/shuttle-backend/demo-data/
+/shuttle-backend/demo-backups/
+
+# H2 database files
+*.mv.db
+*.trace.db
+*.lock.db

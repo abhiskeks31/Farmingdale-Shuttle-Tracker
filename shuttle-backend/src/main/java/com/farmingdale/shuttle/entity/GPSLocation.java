@@ -19,12 +19,20 @@ public class GPSLocation {
     @Column(name = "shuttle_id", nullable = false)
     private Long shuttleId;
 
-    // Geographic latitude of the shuttle
-    @Column(name = "latitude", nullable = false)
+    @Column(
+            name = "latitude",
+            nullable = false,
+            precision = 12,
+            scale = 8
+    )
     private BigDecimal latitude;
 
-    // Geographic longitude of the shuttle
-    @Column(name = "longitude", nullable = false)
+    @Column(
+            name = "longitude",
+            nullable = false,
+            precision = 12,
+            scale = 8
+    )
     private BigDecimal longitude;
 
     // Current speed of the shuttle

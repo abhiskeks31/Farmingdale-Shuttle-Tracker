@@ -19,11 +19,21 @@ public class Stop {
     private String stopName;
 
     // Geographic latitude of the stop
-    @Column(name = "latitude", nullable = false)
+    @Column(
+            name = "latitude",
+            nullable = false,
+            precision = 12,
+            scale = 8
+    )
     private BigDecimal latitude;
 
     // Geographic longitude of the stop
-    @Column(name = "longitude", nullable = false)
+    @Column(
+            name = "longitude",
+            nullable = false,
+            precision = 12,
+            scale = 8
+    )
     private BigDecimal longitude;
 
     // Required constructor for JPA

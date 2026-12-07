@@ -1,0 +1,695 @@
+:root {
+    --header-h: 56px;
+    --menu-w: 180px;
+}
+
+.nav-header,
+.nav-menu,
+.panel {
+    box-sizing: border-box;
+}
+
+.nav-header,
+.nav-menu,
+.panel,
+.nav-menu button,
+.panel button,
+.panel input,
+.panel select,
+.panel textarea {
+    font-family: 'Poppins', sans-serif;
+}
+
+button {
+    cursor: pointer;
+}
+
+
+/* top bar */
+
+.nav-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--header-h);
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--teal);
+    color: white;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    z-index: 1000;
+}
+
+#brand {
+    margin-left: auto;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: right;
+}
+
+#brand small {
+    display: block;
+    font-size: 10px;
+    font-weight: 300;
+    opacity: 0.85;
+}
+
+.nav-toggle {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    color: white;
+    border: none;
+    border-radius: 6px;
+}
+
+.nav-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.nav-toggle svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+}
+
+/* lines when closed, X when open */
+.icon-close,
+.nav-toggle.is-open .icon-open {
+    display: none;
+}
+
+.nav-toggle.is-open .icon-close {
+    display: block;
+}
+
+
+/* notification bell */
+
+.bell {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    margin-left: 8px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    color: white;
+    border: none;
+    border-radius: 6px;
+}
+
+.bell:hover,
+.bell[aria-expanded="true"] {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.bell svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.badge {
+    position: absolute;
+    top: 4px;
+    right: 3px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    box-sizing: border-box;
+    font: 600 10px/16px 'Poppins', sans-serif;
+    background-color: #d32f2f;
+    color: white;
+    border-radius: 999px;
+}
+
+.bell-menu {
+    position: fixed;
+    top: var(--header-h);
+    right: 12px;
+    width: 300px;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100% - var(--header-h) - 12px);
+    padding: 16px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    font-family: 'Poppins', sans-serif;
+    text-align: left;
+    background-color: var(--gray-light);
+    color: var(--ink);
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    z-index: 1001;
+}
+
+.bell-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.bell-head h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.bell-menu .panel-link {
+    font-family: inherit;
+}
+
+/* unread notifications get a teal edge */
+.alert-item.unread {
+    box-shadow: inset 3px 0 0 var(--teal);
+}
+
+
+/* side menu */
+
+.nav-menu {
+    position: fixed;
+    top: var(--header-h);
+    bottom: 0;
+    left: 0;
+    width: var(--menu-w);
+    padding: 28px 16px;
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+    background-color: var(--teal);
+    border-right: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 4px 0 14px rgba(0, 0, 0, 0.25);
+    z-index: 999;
+}
+
+.nav-menu.open {
+    display: flex;
+}
+
+.nav-item {
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    background: transparent;
+    color: white;
+    border: 1.5px solid white;
+    border-radius: 999px;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.nav-item:hover,
+.panel-btn:hover {
+    background-color: var(--teal-light);
+    border-color: var(--teal-light);
+}
+
+/* the button you clicked stays white */
+.nav-item:active,
+.nav-item[aria-pressed="true"] {
+    background-color: white;
+    color: var(--teal);
+}
+
+
+/* panel */
+
+.panel {
+    position: fixed;
+    top: var(--header-h);
+    left: var(--menu-w);
+    width: 300px;
+    max-height: calc(100% - var(--header-h));
+    padding: 20px;
+    overflow-y: auto;
+    display: none;
+    text-align: left;
+    background-color: var(--gray-light);
+    color: var(--ink);
+    border-bottom-right-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    z-index: 998;
+}
+
+.nav-menu.open ~ .panel.has-content {
+    display: block;
+}
+
+.panel .view {
+    display: none;
+}
+
+.panel .view.active {
+    display: block;
+}
+
+.panel h2 {
+    margin: 0 0 14px;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.panel h3 {
+    margin: 20px 0 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.panel p {
+    font-size: 13px;
+}
+
+.hint,
+.note {
+    margin: 0 0 6px;
+    font-size: 12px;
+    color: var(--gray-dark);
+}
+
+.note {
+    margin-top: 10px;
+    min-height: 16px;
+}
+
+.empty {
+    padding: 18px 12px;
+    font-size: 13px;
+    text-align: center;
+    color: var(--gray-dark);
+    background-color: white;
+    border-radius: 8px;
+}
+
+.panel select,
+.panel input,
+.panel textarea {
+    width: 100%;
+    margin: 0 0 10px;
+    padding: 8px 10px;
+    box-sizing: border-box;
+    font-size: 14px;
+    color: var(--ink);
+    background-color: white;
+    border: none;
+    border-radius: 6px;
+}
+
+.panel textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.panel-btn {
+    margin-top: 4px;
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    background-color: var(--teal);
+    color: white;
+    border: 1.5px solid var(--teal);
+    border-radius: 999px;
+}
+
+/* outlined version, used for Sign out */
+.panel-btn-light {
+    margin-top: 18px;
+    background-color: transparent;
+    color: var(--teal);
+}
+
+.panel-btn-light:hover {
+    background-color: var(--teal);
+    color: white;
+}
+
+
+/* view routes */
+
+.route-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    font-size: 14px;
+}
+
+.route-row label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.dot {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+}
+
+.toggle {
+    position: relative;
+    flex: none;
+    width: 44px;
+    height: 24px;
+}
+
+/* the real checkbox sits invisibly on top so clicks and keyboard still work */
+.toggle input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    z-index: 2;
+}
+
+.toggle .track {
+    position: absolute;
+    inset: 0;
+    background-color: var(--gray-dark);
+    border-radius: 999px;
+    transition: background-color 0.15s;
+}
+
+.toggle .knob {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    background-color: #eee;
+    border-radius: 50%;
+    transition: transform 0.15s;
+}
+
+.toggle input:checked ~ .track {
+    background-color: var(--teal);
+}
+
+.toggle input:checked ~ .knob {
+    transform: translateX(20px);
+}
+
+.toggle input:focus-visible + .track {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+}
+
+
+/* search routes */
+
+#search-results {
+    margin-top: 6px;
+}
+
+.result {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 4px 8px;
+    margin-bottom: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    white-space: nowrap;
+    background-color: white;
+    border-radius: var(--radius, 10px);
+    border-left: 4px solid var(--teal);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.result:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .18);
+}
+
+.result .time strong {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.result .panel-link {
+    grid-column: 2;
+    justify-self: end;
+    padding: 4px 10px;
+    font-size: 12px;
+    color: var(--teal);
+    background-color: #e6f2f2;
+    border-radius: 999px;
+}
+
+.result .panel-link:hover {
+    text-decoration: none;
+    background-color: #d3eaea;
+}
+
+.result .type {
+    font-weight: 500;
+}
+
+.result .type.peak {
+    color: var(--purple);
+}
+
+.result .crowd {
+    margin-left: 4px;
+    letter-spacing: 1px;
+    color: var(--gray-dark);
+}
+
+.result .time,
+.result .eta {
+    text-align: right;
+}
+
+.result .eta {
+    font-weight: 500;
+    color: var(--teal);
+}
+
+.panel-link {
+    padding: 0;
+    font-size: 13px;
+    text-align: left;
+    background: none;
+    color: var(--gray-dark);
+    border: none;
+}
+
+.panel-link:hover,
+.remove:hover {
+    text-decoration: underline;
+}
+
+.detail {
+    padding: 12px;
+    font-size: 13px;
+    background-color: white;
+    border-radius: 8px;
+}
+
+.detail table {
+    width: 100%;
+    margin-top: 8px;
+    border-collapse: collapse;
+}
+
+.detail th,
+.detail td {
+    padding: 6px 0;
+    text-align: left;
+}
+
+.detail th {
+    font-weight: 500;
+}
+
+.on-time {
+    color: var(--teal);
+}
+
+.detail .seats {
+    margin-top: 10px;
+    text-align: right;
+}
+
+
+/* admin alerts */
+
+.alert-item {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    margin-bottom: 8px;
+    padding: 8px 10px;
+    font-size: 13px;
+    background-color: white;
+    border-radius: 8px;
+}
+
+.alert-item .text {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.alert-item .when {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    color: var(--gray-dark);
+}
+
+.remove {
+    padding: 2px 4px;
+    font-size: 12px;
+    font-weight: 500;
+    background: none;
+    color: #b71c1c;
+    border: none;
+}
+
+/* ---- Search Routes Result Formatting ---- */
+
+/* Stack route information vertically instead of
+   squeezing everything onto one line. */
+#search-results .result {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    row-gap: 8px;
+    white-space: normal;
+}
+
+/* Destination name */
+#search-results .result .type {
+    grid-column: 1;
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+/* Departure and arrival times */
+#search-results .result .time {
+    grid-column: 1;
+    text-align: left;
+    white-space: normal;
+}
+
+/* Position the More Info button at the bottom-right */
+#search-results .result .panel-link {
+    grid-column: 1;
+    justify-self: end;
+}
+
+/* phones */
+
+@media (max-width: 640px) {
+    :root {
+        --menu-w: 160px;
+    }
+
+    #brand small {
+        display: none;
+    }
+
+    .panel {
+        width: calc(100vw - var(--menu-w));
+    }
+
+
+    .result .type,
+    .result .time {
+        grid-column: 1 / -1;
+        text-align: left;
+    }
+}
+/* Completed trip verification codes in Admin Tools */
+
+.feedback-code-item {
+    background: white;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin: 8px 0;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.feedback-code-value {
+    color: var(--teal);
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin: 6px 0;
+}
+
+    /* Display entered verification codes in uppercase. */
+#feedback-code {
+    text-transform: uppercase;
+}
+
+/* ---- Driver Ratings Dashboard ---- */
+.ratings-summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.ratings-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 8px;
+    background-color: white;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.ratings-stat strong {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--teal);
+}
+
+/* Individual driver ratings */
+
+.driver-rating-item {
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    background-color: white;
+    border-radius: 8px;
+}
+
+.driver-rating-stars {
+    color: #e5a000;
+    font-size: 20px;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.driver-rating-item .hint {
+    margin-top: 4px;
+    font-size: 11px;
+}
+
+

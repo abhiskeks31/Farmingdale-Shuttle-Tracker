@@ -108,8 +108,19 @@ public class SecurityConfig {
                                 .requestMatchers(HttpMethod.PUT, "/api/**").hasRole("ADMIN")
                                 .requestMatchers(HttpMethod.PATCH, "/api/**").hasRole("ADMIN")
                                 .requestMatchers(HttpMethod.DELETE, "/api/**").hasRole("ADMIN")
-
-                                // Deny access to any endpoint not explicitly configured.
+                                // Allow access to the packaged frontend.
+                                // These files contain no protected administrator data.
+                                .requestMatchers(
+                                HttpMethod.GET,
+                                "/",
+                                "/index.html",
+                                "/script.js",
+                                "/map.js",
+                                "/styles.css",
+                                "/navbar.css",
+                                "/favicon.ico"
+                        ).permitAll()
+                        // Deny access to any endpoint not explicitly configured.
                                 .anyRequest().denyAll())
                 // The built-in filter reads form-encoded username/password fields and
                 // persists authentication in the session, including fixation protection.

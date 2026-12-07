@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmingdale Shuttle Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <link rel="stylesheet" href="navbar.css"/>
+    <link rel="stylesheet" href="styles.css"/>
+</head>
+
+<body>
+
+<!-- NAVBAR: hamburger on the left -->
+<header class="nav-header">
+    <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+        <svg class="icon-open" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+
+    <div id="brand">Farmingdale Shuttle Tracker<small>Farmingdale State College</small></div>
+
+    <button class="bell" id="bell" aria-label="Notifications" aria-expanded="false" aria-controls="bell-menu">
+        <svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z M10 20a2 2 0 0 0 4 0"/></svg>
+        <span class="badge" id="bell-count" hidden></span>
+    </button>
+</header>
+
+<!-- Notifications that open under the bell -->
+<div class="bell-menu" id="bell-menu" hidden>
+    <div class="bell-head">
+        <h2>Notifications</h2>
+        <button class="panel-link" id="bell-clear" type="button">Clear all</button>
+    </div>
+    <div id="bell-list"></div>
+</div>
+
+<!-- Vertical menu that opens under the hamburger -->
+<nav class="nav-menu" id="nav-menu" aria-label="Main menu">
+    <button class="nav-item" data-view="view-routes">View Routes</button>
+    <button class="nav-item" data-view="search-routes">Search Routes</button>
+    <button class="nav-item" data-view="alert">Alert</button>
+    <button class="nav-item" data-view="feedback">Feedback</button>
+    <button class="nav-item" data-view="admin">Admin Tools</button>
+</nav>
+
+<!-- PANEL: opens to the right of the menu when a menu button is clicked.-->
+
+<section class="panel" id="panel" aria-live="polite">
+
+    <!-- Back closes the panel and leaves the menu open -->
+    <button class="panel-back" id="panel-back" type="button">&#9664; Back</button>
+
+    <!-- View Routes -->
+    <div class="view" id="view-routes">
+        <h2>Select Routes</h2>
+        <div id="route-toggles"></div>
+        <p class="hint" id="route-msg" role="status"></p>
+        <p class="hint">Routes you turn on will show on the map.</p>
+    </div>
+
+    <!-- Search Routes -->
+    <div class="view" id="search-routes">
+        <h2>Search Routes</h2>
+        <div id="search-form">
+            <select id="search-from" aria-label="From"></select>
+            <select id="search-to" aria-label="To"></select>
+            <div id="search-results"><div class="empty">Search results will appear here</div></div>
+        </div>
+        <div id="search-detail" hidden></div>
+    </div>
+
+    <!--Alert-->
+    <div class="view" id="alert" >Alert</div>
+
+    <!-- Feedback -->
+    <div class="view" id="feedback">
+        <h2>Feedback</h2>
+
+        <form id="feedback-form">
+
+            <p class="hint">
+                Enter the verification code provided after your
+                completed shuttle trip. Your rating will
+                automatically be assigned to the correct driver.
+            </p>
+
+            <label for="feedback-code" class="hint">
+                Trip verification code
+            </label>
+
+            <input
+                    id="feedback-code"
+                    name="verificationCode"
+                    type="text"
+                    maxlength="8"
+                    minlength="8"
+                    pattern="[A-HJ-NP-Za-hj-np-z2-9]{8}"
+                    autocomplete="off"
+                    autocapitalize="characters"
+                    spellcheck="false"
+                    placeholder="8-character code"
+                    required
+            >
+
+            <p class="hint" id="stars-label">Your rating</p>
+
+            <div id="stars" role="radiogroup"
+                 aria-labelledby="stars-label">
+
+                <input type="radio" name="rating"
+                       id="star5" value="5" required>
+                <label for="star5" title="5 stars">&#9733;</label>
+
+                <input type="radio" name="rating"
+                       id="star4" value="4">
+                <label for="star4" title="4 stars">&#9733;</label>
+
+                <input type="radio" name="rating"
+                       id="star3" value="3">
+                <label for="star3" title="3 stars">&#9733;</label>
+
+                <input type="radio" name="rating"
+                       id="star2" value="2">
+                <label for="star2" title="2 stars">&#9733;</label>
+
+                <input type="radio" name="rating"
+                       id="star1" value="1">
+                <label for="star1" title="1 star">&#9733;</label>
+
+            </div>
+
+            <button class="panel-btn"
+                    type="submit"
+                    id="feedback-send">
+                Send rating
+            </button>
+
+            <p class="note" id="feedback-msg"
+               role="status"></p>
+
+        </form>
+    </div>
+
+    <!-- Admin Tools -->
+    <div class="view" id="admin">
+        <h2>Admin Tools</h2>
+
+        <form id="admin-login">
+            <p class="hint">Sign in to post alerts.</p>
+            <label for="admin-user" class="hint">Username</label>
+            <input id="admin-user" type="text" autocomplete="username" required>
+            <label for="admin-pass" class="hint">Password</label>
+            <input id="admin-pass" type="password" autocomplete="current-password" required>
+            <button class="panel-btn" type="submit">Sign in</button>
+            <p class="note" id="login-msg" role="status"></p>
+        </form>
+
+
+
+        <div id="admin-tools" hidden>
+            <form id="alert-form">
+                <label for="alert-text" class="hint">Message riders will see</label>
+                <textarea id="alert-text" maxlength="200" required></textarea>
+                <button class="panel-btn" type="submit">Post alert</button>
+            </form>
+
+
+
+            <h3>Active alerts</h3>
+            <div id="admin-alerts"></div>
+
+            <h3>Update seats</h3>
+            <form id="occupancy-form">
+                <label for="occ-shuttle" class="hint">Shuttle</label>
+                <select id="occ-shuttle" required></select>
+                <label for="occ-boarding" class="hint">Passengers boarding</label>
+                <input id="occ-boarding" type="number" min="0" value="0" required>
+                <label for="occ-exiting" class="hint">Passengers exiting</label>
+                <input id="occ-exiting" type="number" min="0" value="0" required>
+                <button class="panel-btn" type="submit">Update seats</button>
+                <p class="note" id="occ-msg" role="status"></p>
+            </form>
+
+            <h3>Start or stop a trip</h3>
+            <form id="trip-form">
+                <label for="trip-shuttle" class="hint">Shuttle</label>
+                <select id="trip-shuttle" required></select>
+                <label for="trip-trip" class="hint">Trip</label>
+                <select id="trip-trip" required></select>
+                <button class="panel-btn" type="submit">Start trip</button>
+                <button class="panel-btn panel-btn-light" type="button" id="trip-stop">Stop trip</button>
+                <p class="note" id="trip-msg" role="status"></p>
+            </form>
+
+            <!-- Simulation speed selection -->
+            <label for="trip-speed" class="hint">
+                Simulation speed
+            </label>
+
+            <select id="trip-speed">
+                <option value="1">Normal speed (1×)</option>
+                <option value="5">Demo speed (5×)</option>
+            </select>
+
+            <p class="hint">
+                Demo mode accelerates shuttle movement
+                for presentations and testing.
+            </p>
+
+            <!-- Completed trip feedback verification codes -->
+            <h3>Trip Feedback Verification Codes</h3>
+
+            <p class="hint">
+                Select a shuttle to view verification codes
+                generated after completed trips.
+                Codes expire after 24 hours.
+            </p>
+
+            <label for="feedback-shuttle" class="hint">
+                Shuttle
+            </label>
+
+            <select id="feedback-shuttle"
+                    aria-label="Shuttle for feedback codes">
+            </select>
+
+            <button
+                    class="panel-btn"
+                    type="button"
+                    id="feedback-codes-load">
+                View feedback codes
+            </button>
+
+            <p class="note"
+               id="feedback-codes-msg"
+               role="status">
+            </p>
+
+            <div id="feedback-codes-list"></div>
+
+
+            <!-- Driver Ratings Dashboard -->
+            <h3>Driver Ratings</h3>
+
+            <p class="hint">
+                View the average rating and feedback history
+                for each shuttle driver.
+            </p>
+
+            <label for="ratings-driver" class="hint">
+                Select driver
+            </label>
+
+            <select id="ratings-driver" aria-label="Select driver">
+                <option value="">Loading drivers...</option>
+            </select>
+
+            <button
+                    class="panel-btn"
+                    type="button"
+                    id="ratings-load">
+                View driver ratings
+            </button>
+
+            <p class="note" id="ratings-msg" role="status"></p>
+
+            <!-- Average rating and total submissions -->
+            <div id="ratings-summary" hidden>
+                <div class="ratings-summary-grid">
+
+                    <div class="ratings-stat">
+                        <span class="hint">Average rating</span>
+                        <strong id="ratings-average">—</strong>
+                    </div>
+
+                    <div class="ratings-stat">
+                        <span class="hint">Total ratings</span>
+                        <strong id="ratings-total">0</strong>
+                    </div>
+
+                </div>
+
+                <h3>Recent Feedback</h3>
+                <div id="ratings-list"></div>
+            </div>
+
+            <button class="panel-btn panel-btn-light" id="admin-signout" type="button">Sign out</button>
+            <p class="note" id="admin-msg" role="status"></p>
+        </div>
+    </div>
+</section>
+
+<div id="map"></div>
+<div class="server-banner" id="server-banner" role="alert" hidden>Can't reach the shuttle server. Trying again every few seconds...</div>
+<div id="splash">
+    <h1>Farmingdale Shuttle Tracker</h1>
+    <p>Track the campus shuttle in real time</p>
+    <button onclick="goToApp()">Get Started</button>
+    <p class="splash-hint">Tap Get Started to see the shuttles live on the map.</p>
+
+    <div id="road">
+        <div id="bus">
+            <svg viewBox="0 0 120 60" role="img" aria-label="Farmingdale shuttle bus">
+                <!-- body -->
+                <rect x="4" y="8" width="108" height="38" rx="9" fill="#fff"/>
+                <!-- stripe -->
+                <rect x="4" y="34" width="108" height="7" fill="#7B40BA"/>
+                <!-- windows -->
+                <rect x="12" y="15" width="18" height="14" rx="3" fill="#bfe3e4"/>
+                <rect x="34" y="15" width="18" height="14" rx="3" fill="#bfe3e4"/>
+                <rect x="56" y="15" width="18" height="14" rx="3" fill="#bfe3e4"/>
+                <!-- windshield -->
+                <path d="M80 15h22a6 6 0 0 1 6 6v8H80z" fill="#bfe3e4"/>
+                <!-- headlight -->
+                <rect x="108" y="36" width="5" height="5" rx="2" fill="#ffd54a"/>
+                <!-- wheels -->
+                <circle cx="30" cy="48" r="8" fill="#222"/>
+                <circle cx="30" cy="48" r="3" fill="#aaa"/>
+                <circle cx="90" cy="48" r="8" fill="#222"/>
+                <circle cx="90" cy="48" r="3" fill="#aaa"/>
+            </svg>
+        </div>
+    </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="map.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
