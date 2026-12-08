@@ -259,30 +259,17 @@ async function refreshShuttles() {
             if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
 
             onMap[shuttle.shuttleId] = true;
+
             const marker = shuttleMarkers[shuttle.shuttleId];
 
             if (marker) {
                 const previous = marker._target || marker.getLatLng();
-                const destination = L.latLng(lat, lng);
-
-                // Distance between the previous and new GPS positions
-                const distanceMeters = map.distance(previous, destination);
 
                 pointMarker(marker, previous, lat, lng);
-                marker._target = destination;
+                marker._target = L.latLng(lat, lng);
 
-                // Large movements can cut across roads when animated
-                // in a straight line. Snap directly to the GPS position.
-                if (distanceMeters > 75) {
-                    if (marker._glide) {
-                        cancelAnimationFrame(marker._glide);
-                        marker._glide = null;
-                    }
-
-                    marker.setLatLng(destination);
-                } else {
-                    glideMarker(marker, lat, lng, REFRESH_MS);
-                }
+                // Smoothly slide between GPS updates.
+                glideMarker(marker, lat, lng, REFRESH_MS);
 
                 marker.setPopupContent(shuttlePopup(shuttle, spot, eta));
             } else {
